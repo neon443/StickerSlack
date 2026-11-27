@@ -8,6 +8,7 @@
 import Foundation
 import UIKit
 import SwiftUI
+import Messages
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 	var window: UIWindow?

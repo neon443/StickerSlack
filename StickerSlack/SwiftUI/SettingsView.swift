@@ -53,6 +53,9 @@ struct SettingsView: View {
 								Haptic.rigid.trigger()
 							}
 					}
+					
+					
+					
 //					NavigationLink {
 //						List {
 //							Picker(selection: $hoarder.letterStatsSorting.by) {

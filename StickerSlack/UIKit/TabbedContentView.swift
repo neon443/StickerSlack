@@ -16,17 +16,12 @@ final class TabbedContentView: UITabBarController, UITabBarControllerDelegate {
 		let browse = BrowseViewController(emojiHoarder: emojiHoarder)
 		browse.tabBarItem = UITabBarItem(title: "Browse", image: UIImage(systemName: "square.grid.2x2.fill"), tag: 0)
 		
-//		let packsView = EmojiPackManager(hoarder: emojiHoarder)
-//		let packs = UIHostingController(rootView: packsView)
 		let packs = EmojiPackManagerController(emojiHoarder: emojiHoarder)
-//		let packs = EmojiPackDetailViewController(with: emojiHoarder, andPack: .test)
 		packs.tabBarItem = UITabBarItem(title: "Packs", image: UIImage(systemName: "square.stack.3d.up.fill"), tag: 1)
 		
 		let downloaded = DownloadedViewController(emojiHoarder: emojiHoarder)
 		downloaded.tabBarItem = UITabBarItem(title: "Downloaded", image: UIImage(systemName: "arrow.down.circle.fill"), tag: 2)
 		
-//		let searchView = SearchView(hoarder: emojiHoarder)
-//		let search = UIHostingController(rootView: searchView)
 		let search = SearchViewController(emojiHoarder: emojiHoarder)
 		search.tabBarItem = UITabBarItem(tabBarSystemItem: .search, tag: 3)
 		
@@ -47,15 +42,4 @@ final class TabbedContentView: UITabBarController, UITabBarControllerDelegate {
 		}
 		return true
 	}
-	
-//	override func tabBar(_ tabBar: UITabBar, didSelect item: UITabBarItem) {
-//		item
-//	}/
-	
-	
-//	func tabBarController(_ tabBarController: UITabBarController, didSelect viewController: UIViewController) {
-//		let navController = viewController as! UINavigationController
-//		navController.popViewController(animated: true)
-//	}
-
 }

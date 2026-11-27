@@ -23,6 +23,10 @@
 		A91649953080BA3D008D1B9D /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9164991307F8B3F008D1B9D /* SceneDelegate.swift */; };
 		A91649983080BA69008D1B9D /* StickerSlackApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A949B1F12EA04E8200215164 /* StickerSlackApp.swift */; };
 		A91649CB308113C5008D1B9D /* MessagesToolbarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A91649CA308113BF008D1B9D /* MessagesToolbarView.swift */; };
+		A9164A1A3088DE73008D1B9D /* StickerBrowserViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9EF1842301A89B500804A07 /* StickerBrowserViewController.swift */; };
+		A9164A1B3088DE73008D1B9D /* MessagesRootViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A96D599B301945240086948E /* MessagesRootViewController.swift */; };
+		A9164A1C3088DE73008D1B9D /* MessagesToolbarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A91649CA308113BF008D1B9D /* MessagesToolbarView.swift */; };
+		A9164A1D3088DE73008D1B9D /* MessagesAppViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A986A6CA2EB659E000B6E0FA /* MessagesAppViewController.swift */; };
 		A917BACE2F9B787B008DB31E /* EmojiCollectionViewRepresentable.swift in Sources */ = {isa = PBXBuildFile; fileRef = A917BACD2F9B787B008DB31E /* EmojiCollectionViewRepresentable.swift */; };
 		A917BACF2F9B787B008DB31E /* EmojiCollectionViewRepresentable.swift in Sources */ = {isa = PBXBuildFile; fileRef = A917BACD2F9B787B008DB31E /* EmojiCollectionViewRepresentable.swift */; };
 		A917BAD12F9B7B68008DB31E /* PlainEmojiCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = A917BAD02F9B7B68008DB31E /* PlainEmojiCollectionViewCell.swift */; };
@@ -65,6 +69,9 @@
 		A97BFFC02F9E745C000441E5 /* EmojiCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = A97BFFBE2F9E745C000441E5 /* EmojiCollectionViewCell.swift */; };
 		A97D3E7E2FA5235300BF3273 /* Haptics in Frameworks */ = {isa = PBXBuildFile; productRef = A97D3E7D2FA5235300BF3273 /* Haptics */; };
 		A97D3E802FA5235E00BF3273 /* Haptics in Frameworks */ = {isa = PBXBuildFile; productRef = A97D3E7F2FA5235E00BF3273 /* Haptics */; };
+		A9803AFF30B87CB2002687A4 /* StorageCellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9803AFE30B87CB2002687A4 /* StorageCellView.swift */; };
+		A9803B0030B87CB2002687A4 /* StorageCellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9803AFE30B87CB2002687A4 /* StorageCellView.swift */; };
+		A9803B0130B87CB2002687A4 /* StorageCellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9803AFE30B87CB2002687A4 /* StorageCellView.swift */; };
 		A982A14E2FFD2F8000053E26 /* BrowseViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A982A14D2FFD2F8000053E26 /* BrowseViewController.swift */; };
 		A982A14F2FFD2F8000053E26 /* BrowseViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A982A14D2FFD2F8000053E26 /* BrowseViewController.swift */; };
 		A986A6AE2EB658DF00B6E0FA /* Messages.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A969D6932EA3E86500399C05 /* Messages.framework */; };
@@ -248,6 +255,7 @@
 		A975F91F2FA52B3600A5C62E /* AddToPackMenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddToPackMenuView.swift; sourceTree = "<group>"; };
 		A9773C2E2EA54AF000F3B753 /* StickerPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StickerPreview.swift; sourceTree = "<group>"; };
 		A97BFFBE2F9E745C000441E5 /* EmojiCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmojiCollectionViewCell.swift; sourceTree = "<group>"; };
+		A9803AFE30B87CB2002687A4 /* StorageCellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageCellView.swift; sourceTree = "<group>"; };
 		A982A14D2FFD2F8000053E26 /* BrowseViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowseViewController.swift; sourceTree = "<group>"; };
 		A986A6AD2EB658DF00B6E0FA /* StickerSlackiMessageApp.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = StickerSlackiMessageApp.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		A986A6C62EB659E000B6E0FA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -591,6 +599,7 @@
 			children = (
 				A9BDEADD2F82BC93002798DF /* NoStickersView.swift */,
 				A9C52F6A2F8988CD00078588 /* EmptyCollectionView.swift */,
+				A9803AFE30B87CB2002687A4 /* StorageCellView.swift */,
 			);
 			path = Misc;
 			sourceTree = "<group>";
@@ -755,6 +764,7 @@
 				A9104C802EB4022500D160EA /* MSSticker.swift in Sources */,
 				A98FA65C2FF3B29700D50212 /* EmojiTableView.swift in Sources */,
 				A9E8C79A2FF7256B009A38B5 /* EmojiHoarder.Packs.swift in Sources */,
+				A9803B0130B87CB2002687A4 /* StorageCellView.swift in Sources */,
 				A9E8C7A32FF7B815009A38B5 /* EmojiPackDetailViewController.swift in Sources */,
 				A97322A62FA8CA2B004B657D /* JumboMojiTestView.swift in Sources */,
 				A98C51C1301D2925006CB5A9 /* GifManager.swift in Sources */,
@@ -771,6 +781,10 @@
 				A9BDEADE2F82BC93002798DF /* NoStickersView.swift in Sources */,
 				A9D53AEB2FFB0272001C1BB9 /* EmojiPackManagerController.swift in Sources */,
 				A955B3F52EC22EE900E1732D /* SearchView.swift in Sources */,
+				A9164A1A3088DE73008D1B9D /* StickerBrowserViewController.swift in Sources */,
+				A9164A1B3088DE73008D1B9D /* MessagesRootViewController.swift in Sources */,
+				A9164A1C3088DE73008D1B9D /* MessagesToolbarView.swift in Sources */,
+				A9164A1D3088DE73008D1B9D /* MessagesAppViewController.swift in Sources */,
 				A98C51BD301D290D006CB5A9 /* GifView.swift in Sources */,
 				A935437B2EB2A3C800BB80A4 /* FilterCategory.swift in Sources */,
 				A917BAD12F9B7B68008DB31E /* PlainEmojiCollectionViewCell.swift in Sources */,
@@ -822,6 +836,7 @@
 				A98C51BC301D290D006CB5A9 /* GifView.swift in Sources */,
 				A97322A12FA7B9C8004B657D /* JumboMoji.swift in Sources */,
 				A986A6C32EB6598100B6E0FA /* FilterCategory.swift in Sources */,
+				A9803B0030B87CB2002687A4 /* StorageCellView.swift in Sources */,
 				A9CD6C3A2EDDE6B500B7F421 /* EmojiPack.swift in Sources */,
 				A9EB724B2EB94A5700658CEB /* Trie.swift in Sources */,
 				A9BDEAE02F82BCB4002798DF /* NoStickersView.swift in Sources */,
@@ -854,6 +869,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A91649983080BA69008D1B9D /* StickerSlackApp.swift in Sources */,
+				A9803AFF30B87CB2002687A4 /* StorageCellView.swift in Sources */,
 				A9DB1DCB303DBAF30007C177 /* CGFloat.swift in Sources */,
 				A99C4B8E2FF2E8D30070CBA5 /* TabbedContentView.swift in Sources */,
 				A9034536301FC41600EFFFDF /* EmojiPackImporterViewController.swift in Sources */,
@@ -1072,7 +1088,7 @@
 				CODE_SIGN_ENTITLEMENTS = StickerSlack/StickerSlack.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = "$(BUILD)";
-				DEVELOPMENT_TEAM = 8JGND254B7;
+				DEVELOPMENT_TEAM = 4UMKR5C7LL;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_ON_DEMAND_RESOURCES = YES;
@@ -1098,7 +1114,7 @@
 				MARKETING_VERSION = "$(VERSION)";
 				ON_DEMAND_RESOURCES_INITIAL_INSTALL_TAGS = "";
 				ON_DEMAND_RESOURCES_PREFETCH_ORDER = "";
-				PRODUCT_BUNDLE_IDENTIFIER = com.neon443.StickerSlack;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aarti.StickerSlack;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
@@ -1124,7 +1140,7 @@
 				CODE_SIGN_ENTITLEMENTS = StickerSlack/StickerSlack.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = "$(BUILD)";
-				DEVELOPMENT_TEAM = 8JGND254B7;
+				DEVELOPMENT_TEAM = 4UMKR5C7LL;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_ON_DEMAND_RESOURCES = YES;
@@ -1150,7 +1166,7 @@
 				MARKETING_VERSION = "$(VERSION)";
 				ON_DEMAND_RESOURCES_INITIAL_INSTALL_TAGS = "";
 				ON_DEMAND_RESOURCES_PREFETCH_ORDER = "";
-				PRODUCT_BUNDLE_IDENTIFIER = com.neon443.StickerSlack;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aarti.StickerSlack;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
@@ -1175,7 +1191,7 @@
 				CODE_SIGN_ENTITLEMENTS = StickerSlackiMessageApp/StickerSlackiMessageApp.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = "$(BUILD)";
-				DEVELOPMENT_TEAM = 8JGND254B7;
+				DEVELOPMENT_TEAM = 4UMKR5C7LL;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = StickerSlackiMessageApp/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = StickerSlack;
@@ -1187,7 +1203,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = "$(VERSION)";
-				PRODUCT_BUNDLE_IDENTIFIER = com.neon443.StickerSlack.StickerSlackiMessageApp;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aarti.StickerSlack.iMessage;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -1207,7 +1223,7 @@
 				CODE_SIGN_ENTITLEMENTS = StickerSlackiMessageApp/StickerSlackiMessageApp.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = "$(BUILD)";
-				DEVELOPMENT_TEAM = 8JGND254B7;
+				DEVELOPMENT_TEAM = 4UMKR5C7LL;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = StickerSlackiMessageApp/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = StickerSlack;
@@ -1219,7 +1235,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = "$(VERSION)";
-				PRODUCT_BUNDLE_IDENTIFIER = com.neon443.StickerSlack.StickerSlackiMessageApp;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aarti.StickerSlack.iMessage;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;

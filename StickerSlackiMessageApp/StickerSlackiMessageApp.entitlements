@@ -4,7 +4,7 @@
 <dict>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.com.neon443.StickerSlack</string>
+		<string>group.com.aarti.StickerSlack</string>
 	</array>
 </dict>
 </plist>
