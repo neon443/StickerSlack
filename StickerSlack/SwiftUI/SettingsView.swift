@@ -44,6 +44,7 @@ struct SettingsView: View {
 				}
 				
 				Section("Stats") {
+					StorageCellView(hoarder: hoarder)
 					Text("\(hoarder.emojis.count) total Emoji")
 					Text("\(hoarder.downloadedStickers.count) downloaded Emoji")
 					if hoarder.downloadedStickers.count == hoarder.emojis.count {
@@ -53,8 +54,6 @@ struct SettingsView: View {
 								Haptic.rigid.trigger()
 							}
 					}
-					
-					
 					
 //					NavigationLink {
 //						List {

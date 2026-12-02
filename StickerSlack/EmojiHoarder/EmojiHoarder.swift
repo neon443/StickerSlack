@@ -29,9 +29,12 @@ class EmojiHoarder: BaseHoarder {
 	
 	@Published var showWelcome: Bool = false
 	
+	@Published var usedStorage: Double = 0
+	
 	init(localOnly: Bool = false, skipIndex: Bool = false) {
 		super.init()
 		self.showWelcome = !UserDefaults.standard.bool(forKey: "showWelcome")
+		self.usedStorage = UserDefaults.standard.double(forKey: "usedStorage")
 		
 		if !FileManager.default.fileExists(atPath: EmojiHoarder.container.safePath) {
 			try! FileManager.default.createDirectory(at: EmojiHoarder.container, withIntermediateDirectories: true)
@@ -77,6 +80,7 @@ class EmojiHoarder: BaseHoarder {
 			downloadedStickers = []
 			downloadedStickersArr = []
 			sendChangeNotif(for: .downloadedEmojis)
+			usedStorage = 0
 		}
 	}
 	
@@ -94,6 +98,8 @@ class EmojiHoarder: BaseHoarder {
 		downloadedStickers = []
 		sendChangeNotif(for: .downloadedEmojis)
 		letterStats = []
+		usedStorage = 0
+		UserDefaults.standard.set(0.0, forKey: "usedStorage")
 	}
 	
 	nonisolated private func saveTrieDict() async {
@@ -117,7 +123,6 @@ class EmojiHoarder: BaseHoarder {
 		var wordlist = trie.wordlist
 		var dict = trie.dict
 		for emoji in emojis {
-			//			trie.insert(word: emoji.name)
 			wordlist.insert(emoji.name)
 			dict[emoji.name] = emoji
 		}
@@ -125,6 +130,12 @@ class EmojiHoarder: BaseHoarder {
 		trie.dict = dict
 		
 		await buildDownloadedStickers()
+		
+		self.usedStorage = UserDefaults.standard.double(forKey: "usedStorage")
+		if usedStorage == 0 {
+			await calculateStorageUsage()
+		}
+		UserDefaults.standard.set(usedStorage, forKey: "usedStorage")
 		print("done building trie in", Date().timeIntervalSince1970-start)
 	}
 	
@@ -136,24 +147,25 @@ class EmojiHoarder: BaseHoarder {
 		sendChangeNotif(for: .downloadedEmojis)
 	}
 	
-	func buildDownloadedStickersSync() {
-		var newSet: Set<String> = []
+	nonisolated func calculateStorageUsage() async {
+		var storageUsage: Double = 0
 		
-		if let files = try? FileManager.default.contentsOfDirectory(atPath: EmojiHoarder.container.safePath) {
+		let url = BaseHoarder.library.appendingPathComponent("Emojis", conformingTo: .directory)
+		
+		if let files = try? FileManager.default.contentsOfDirectory(atPath: url.safePath) {
 			for file in files {
-				let name = String(file.split(separator: ".")[0])
-				newSet.insert(name)
+				
+				guard let attr = try? FileManager.default.attributesOfItem(atPath: url.appendingPathComponent(file, conformingTo: .image).safePath) else { continue }
+				storageUsage += Double(attr[FileAttributeKey.size] as! UInt64)
 			}
 		}
-		newSet.remove("DS_Store")
-		let immutable = newSet
-		self.downloadedStickers = []
-		self.downloadedStickers = immutable
-		downloadedStickersArr = Array(downloadedStickers).sorted()
-		sendChangeNotif(for: .downloadedEmojis)
-		return
+		print(storageUsage, "skgbp")
+		UserDefaults.standard.set(storageUsage, forKey: "usedStorage")
+		await Task { @MainActor in
+			self.usedStorage = storageUsage
+		}
 	}
-
+	
 	private func loadLocalDB() -> [Emoji] {
 		do {
 			let localEmojiDB = try Data(contentsOf: EmojiHoarder.localEmojiDB)
@@ -227,6 +239,7 @@ class EmojiHoarder: BaseHoarder {
 			}
 		}
 		await buildDownloadedStickers()
+		await calculateStorageUsage()
 	}
 	
 	override nonisolated func download(emoji: (any StickerProtocol)?, skipStoreIndex: Bool = false) async {
@@ -236,6 +249,11 @@ class EmojiHoarder: BaseHoarder {
 		
 		await MainActor.run {
 			if !skipStoreIndex {
+				if let size = try? FileManager.default.attributesOfItem(atPath: emoji.localImageURL.safePath)[FileAttributeKey.size] as! UInt64 {
+					self.usedStorage += Double(size)
+					UserDefaults.standard.set(self.usedStorage, forKey: "usedStorage")
+				}
+				
 				let _ = withAnimation(.snappy) {
 					self.downloadedStickers.insert(emoji.name)
 					self.downloadedStickersArr.append(emoji.name)
@@ -254,10 +272,19 @@ class EmojiHoarder: BaseHoarder {
 			}
 		}
 		await buildDownloadedStickers()
+		await calculateStorageUsage()
 	}
 	
 	nonisolated override func delete(emoji: (any StickerProtocol)?, skipStoreIndex: Bool = false) async {
 		guard let emoji else { return }
+		
+		await MainActor.run {
+			if let size = try? FileManager.default.attributesOfItem(atPath: emoji.localImageURL.safePath)[FileAttributeKey.size] as? UInt64 {
+				self.usedStorage -= Double(size)
+				UserDefaults.standard.set(self.usedStorage, forKey: "usedStorage")
+			}
+		}
+		
 		await super.delete(emoji: emoji, skipStoreIndex: skipStoreIndex)
 		
 		if !skipStoreIndex {

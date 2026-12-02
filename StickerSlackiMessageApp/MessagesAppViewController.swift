@@ -16,7 +16,10 @@ class MessagesAppViewController: MSMessagesAppViewController {
 	
 	override func viewDidLoad() {
 		super.viewDidLoad()
-		emojiHoarder.buildDownloadedStickersSync()
+		Task {
+			await emojiHoarder.buildDownloadedStickers()
+		}
+//		emojiHoarder.buildDownloadedStickersSync()
 		
 		self.tableView = MessagesPackListView(hoarder: emojiHoarder)
 		let selRow = UserDefaults.standard.integer(forKey: "selectedPackRowIndex")

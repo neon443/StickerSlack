@@ -22,7 +22,7 @@ protocol Hoarder: ObservableObject {
 }
 
 class BaseHoarder: Hoarder {
-	static let library: URL = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.com.aarti.StickerSlack")!.appendingPathComponent("Library", conformingTo: .directory)
+	static let library: URL = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group..8626DL2GW3")!.appendingPathComponent("Library", conformingTo: .directory)
 	
 	@Published var downloadedStickers: Set<String> = []
 

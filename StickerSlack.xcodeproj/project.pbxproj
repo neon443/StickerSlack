@@ -1088,7 +1088,7 @@
 				CODE_SIGN_ENTITLEMENTS = StickerSlack/StickerSlack.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = "$(BUILD)";
-				DEVELOPMENT_TEAM = 4UMKR5C7LL;
+				DEVELOPMENT_TEAM = 8626DL2GW3;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_ON_DEMAND_RESOURCES = YES;
@@ -1114,7 +1114,7 @@
 				MARKETING_VERSION = "$(VERSION)";
 				ON_DEMAND_RESOURCES_INITIAL_INSTALL_TAGS = "";
 				ON_DEMAND_RESOURCES_PREFETCH_ORDER = "";
-				PRODUCT_BUNDLE_IDENTIFIER = com.aarti.StickerSlack;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.StickerSlack;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
@@ -1140,7 +1140,7 @@
 				CODE_SIGN_ENTITLEMENTS = StickerSlack/StickerSlack.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = "$(BUILD)";
-				DEVELOPMENT_TEAM = 4UMKR5C7LL;
+				DEVELOPMENT_TEAM = 8626DL2GW3;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_ON_DEMAND_RESOURCES = YES;
@@ -1166,7 +1166,7 @@
 				MARKETING_VERSION = "$(VERSION)";
 				ON_DEMAND_RESOURCES_INITIAL_INSTALL_TAGS = "";
 				ON_DEMAND_RESOURCES_PREFETCH_ORDER = "";
-				PRODUCT_BUNDLE_IDENTIFIER = com.aarti.StickerSlack;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.StickerSlack;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
@@ -1191,7 +1191,7 @@
 				CODE_SIGN_ENTITLEMENTS = StickerSlackiMessageApp/StickerSlackiMessageApp.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = "$(BUILD)";
-				DEVELOPMENT_TEAM = 4UMKR5C7LL;
+				DEVELOPMENT_TEAM = 8626DL2GW3;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = StickerSlackiMessageApp/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = StickerSlack;
@@ -1203,7 +1203,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = "$(VERSION)";
-				PRODUCT_BUNDLE_IDENTIFIER = com.aarti.StickerSlack.iMessage;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.StickerSlack.iMessage;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -1223,7 +1223,7 @@
 				CODE_SIGN_ENTITLEMENTS = StickerSlackiMessageApp/StickerSlackiMessageApp.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = "$(BUILD)";
-				DEVELOPMENT_TEAM = 4UMKR5C7LL;
+				DEVELOPMENT_TEAM = 8626DL2GW3;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = StickerSlackiMessageApp/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = StickerSlack;
@@ -1235,7 +1235,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = "$(VERSION)";
-				PRODUCT_BUNDLE_IDENTIFIER = com.aarti.StickerSlack.iMessage;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.StickerSlack.iMessage;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
