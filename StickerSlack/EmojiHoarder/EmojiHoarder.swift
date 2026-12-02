@@ -9,7 +9,9 @@ import Foundation
 import SwiftUI
 import Combine
 import UniformTypeIdentifiers
+#if canImport(Haptics)
 import Haptics
+#endif
 
 class EmojiHoarder: BaseHoarder {
 	static let container: URL = library.appendingPathComponent("Emojis", conformingTo: .directory)
@@ -131,7 +133,9 @@ class EmojiHoarder: BaseHoarder {
 		
 		await buildDownloadedStickers()
 		
-		self.usedStorage = UserDefaults.standard.double(forKey: "usedStorage")
+		Task { @MainActor in
+			self.usedStorage = UserDefaults.standard.double(forKey: "usedStorage")
+		}
 		if usedStorage == 0 {
 			await calculateStorageUsage()
 		}
