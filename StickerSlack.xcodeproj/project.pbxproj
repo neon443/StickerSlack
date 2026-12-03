@@ -39,6 +39,8 @@
 		A931FBD030C0465C00AB3CC6 /* StorageSettingsCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = A931FBCE30C0465C00AB3CC6 /* StorageSettingsCell.swift */; };
 		A931FBD230C04F3A00AB3CC6 /* StorageSettingsCellRepresentable.swift in Sources */ = {isa = PBXBuildFile; fileRef = A931FBD130C04F3A00AB3CC6 /* StorageSettingsCellRepresentable.swift */; };
 		A931FBD430C04F3A00AB3CC6 /* StorageSettingsCellRepresentable.swift in Sources */ = {isa = PBXBuildFile; fileRef = A931FBD130C04F3A00AB3CC6 /* StorageSettingsCellRepresentable.swift */; };
+		A931FBD730C1762D00AB3CC6 /* WAStickerPack.swift in Sources */ = {isa = PBXBuildFile; fileRef = A931FBD630C1762D00AB3CC6 /* WAStickerPack.swift */; };
+		A931FBD830C1762D00AB3CC6 /* WAStickerPack.swift in Sources */ = {isa = PBXBuildFile; fileRef = A931FBD630C1762D00AB3CC6 /* WAStickerPack.swift */; };
 		A935437B2EB2A3C800BB80A4 /* FilterCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A935437A2EB2A3C800BB80A4 /* FilterCategory.swift */; };
 		A949B1F32EA04E8200215164 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A949B1EF2EA04E8200215164 /* Assets.xcassets */; };
 		A949B1F42EA04E8200215164 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A949B1F02EA04E8200215164 /* ContentView.swift */; };
@@ -234,6 +236,7 @@
 		A924C3742EA9134C00F20781 /* StickerSlack.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = StickerSlack.entitlements; sourceTree = "<group>"; };
 		A931FBCE30C0465C00AB3CC6 /* StorageSettingsCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageSettingsCell.swift; sourceTree = "<group>"; };
 		A931FBD130C04F3A00AB3CC6 /* StorageSettingsCellRepresentable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageSettingsCellRepresentable.swift; sourceTree = "<group>"; };
+		A931FBD630C1762D00AB3CC6 /* WAStickerPack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WAStickerPack.swift; sourceTree = "<group>"; };
 		A935437A2EB2A3C800BB80A4 /* FilterCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterCategory.swift; sourceTree = "<group>"; };
 		A94693D62FEF0A4200E56AC5 /* TabbedContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabbedContentView.swift; sourceTree = "<group>"; };
 		A949B1DF2EA04C0B00215164 /* StickerSlack.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StickerSlack.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -430,6 +433,14 @@
 			path = UIKit;
 			sourceTree = "<group>";
 		};
+		A931FBD530C1761C00AB3CC6 /* WhatsApp */ = {
+			isa = PBXGroup;
+			children = (
+				A931FBD630C1762D00AB3CC6 /* WAStickerPack.swift */,
+			);
+			path = WhatsApp;
+			sourceTree = "<group>";
+		};
 		A949B1D62EA04C0B00215164 = {
 			isa = PBXGroup;
 			children = (
@@ -465,6 +476,7 @@
 				A9BE30F42F5B011400A57668 /* Stickers */,
 				A9E8C7942FF72550009A38B5 /* EmojiHoarder */,
 				A949B1F92EA0517800215164 /* Emoji */,
+				A931FBD530C1761C00AB3CC6 /* WhatsApp */,
 				A91C09892EBBD75A00210C34 /* Trie */,
 				A9104C812EB4022E00D160EA /* Extensions */,
 				A91C098E2EBBD7C700210C34 /* UIKit */,
@@ -819,6 +831,7 @@
 				A9034533301F42DB00EFFFDF /* UIColor.swift in Sources */,
 				A9E8C78F2FF71D8C009A38B5 /* DownloadedViewController.swift in Sources */,
 				A9BE30EC2F5AFE1E00A57668 /* StickerType.swift in Sources */,
+				A931FBD830C1762D00AB3CC6 /* WAStickerPack.swift in Sources */,
 				A91649953080BA3D008D1B9D /* SceneDelegate.swift in Sources */,
 				A995D95C2F6EBBDD0043E5F5 /* TestStructures.swift in Sources */,
 				A9E8C7A92FF95FEC009A38B5 /* SearchViewController.swift in Sources */,
@@ -881,6 +894,7 @@
 				A9B9A8302EB2CD0B004C9245 /* Emoji.swift in Sources */,
 				A9C52F702F89A22000078588 /* Wiggle.metal in Sources */,
 				A9E8C79C2FF7256B009A38B5 /* EmojiHoarder.Packs.swift in Sources */,
+				A931FBD730C1762D00AB3CC6 /* WAStickerPack.swift in Sources */,
 				A955B3F12EC22E9700E1732D /* BrowseView.swift in Sources */,
 				A975F9212FA52B3600A5C62E /* AddToPackMenuView.swift in Sources */,
 				A9F7B3802F8951210071F198 /* EmojiPackImporterView.swift in Sources */,

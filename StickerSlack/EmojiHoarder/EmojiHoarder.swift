@@ -131,8 +131,6 @@ class EmojiHoarder: BaseHoarder {
 		trie.wordlist = wordlist
 		trie.dict = dict
 		
-		await buildDownloadedStickers()
-		
 		Task { @MainActor in
 			self.usedStorage = UserDefaults.standard.double(forKey: "usedStorage")
 		}
@@ -140,6 +138,8 @@ class EmojiHoarder: BaseHoarder {
 			await calculateStorageUsage()
 		}
 		UserDefaults.standard.set(usedStorage, forKey: "usedStorage")
+		
+		await buildDownloadedStickers()
 		print("done building trie in", Date().timeIntervalSince1970-start)
 	}
 	

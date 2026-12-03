@@ -134,6 +134,13 @@ class StorageSettingsCell: UIStackView {
 		keyStack.axis = .horizontal
 		keyStack.spacing = 8
 		self.addArrangedSubview(keyStack)
+		
+		NotificationCenter.default.addObserver(
+			self,
+			selector: #selector(notifRecieved),
+			name: EmojiHoarder.NotifCategory.downloadedEmojis.name,
+			object: nil
+		)
 	}
 	
 	func refreshUI() {
@@ -141,8 +148,8 @@ class StorageSettingsCell: UIStackView {
 		otherConstraint.isActive = false
 		
 		calculateStorages()
-		usedConstraint = usedBar.widthAnchor.constraint(equalTo: totalBar.widthAnchor, multiplier: hoarder.usedStorage/totalStorage.value)
-		otherConstraint = otherBar.widthAnchor.constraint(equalTo: totalBar.widthAnchor, multiplier: otherStorage.value/totalStorage.value)
+		usedConstraint = usedBar.widthAnchor.constraint(equalTo: totalBar.widthAnchor, multiplier: min(1, hoarder.usedStorage/totalStorage.value))
+		otherConstraint = otherBar.widthAnchor.constraint(equalTo: totalBar.widthAnchor, multiplier: min(1, otherStorage.value/totalStorage.value))
 		
 		usedConstraint.isActive = true
 		otherConstraint.isActive = true
@@ -157,9 +164,13 @@ class StorageSettingsCell: UIStackView {
 		refreshUI()
 	}
 	
+	@objc func notifRecieved() {
+		self.refreshUI()
+	}
+	
 	func calculateStorages() {
 		var storage: AnyObject?
-		try? (EmojiHoarder.localTrieDict as NSURL).getResourceValue(&storage, forKey: URLResourceKey.volumeTotalCapacityKey)
+		try? (EmojiHoarder.library as NSURL).getResourceValue(&storage, forKey: URLResourceKey.volumeTotalCapacityKey)
 		totalStorage = Measurement(value: storage as? Double ?? 0, unit: UnitInformationStorage.bytes)
 		print(totalStorage)
 		

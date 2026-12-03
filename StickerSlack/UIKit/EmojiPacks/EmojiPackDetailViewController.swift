@@ -130,7 +130,19 @@ class EmojiPackDetailViewController: UIViewController {
 			self.share()
 		}
 		self.renameButton = UIAction(title: "Rename", image: UIImage(systemName: "pencil")!, handler: { action in
-			self.renamePack()
+//			self.renamePack()
+			let trayImage = hoarder.trie.dict[pack.items.first!]?.image?.pngData()?.base64EncodedString()
+			let wastickerpack = WAStickerPack(
+				ios_app_store_link: "",
+				android_play_store_link: "",
+				identifier: "com",
+				name: pack.name,
+				publisher: "me",
+				tray_image: trayImage!,
+				stickers: pack.items.map({ WASticker(image_data: hoarder.trie.dict[$0]!.image!.pngData()!.base64EncodedString()) }),
+				animated_sticker_pack: false
+			)
+			print(try! JSONEncoder().encode(wastickerpack))
 		})
 		self.downloadButton = UIAction(title: "", image: UIImage(systemName: "")) { action in
 			self.downloadButtonAction()

@@ -188,9 +188,10 @@ struct SettingsView: View {
 					
 					Button("Reindex", systemImage: "list.bullet.clipboard", role: .destructive) {
 						hoarder.resetAllIndexes()
-						Task {
+						Task.detached {
 							await hoarder.buildTrie()
 						}
+						Haptic.success.trigger()
 					}
 					.foregroundStyle(.red)
 				}
