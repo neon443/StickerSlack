@@ -19,10 +19,13 @@ class StorageSettingsCell: UIStackView {
 	var otherConstraint: NSLayoutConstraint!
 	
 	var usageLabel: UILabel!
+	var totalStorageLabel: UILabel!
 	var labelStack: UIStackView!
 	
 	var otherStorage: Measurement<UnitInformationStorage> = .init(value: 1, unit: .exabytes)
 	var totalStorage: Measurement<UnitInformationStorage> = .init(value: 1, unit: .exabytes)
+	
+	var keyStack: UIStackView!
 	
 	init(hoarder: EmojiHoarder) {
 		self.hoarder = hoarder
@@ -42,6 +45,7 @@ class StorageSettingsCell: UIStackView {
 	
 	func setup() {
 		self.axis = .vertical
+		self.spacing = 8
 		self.addArrangedSubview(labelStack)
 		self.addArrangedSubview(totalBar)
 		
@@ -49,13 +53,35 @@ class StorageSettingsCell: UIStackView {
 		let titleLabel = UILabel()
 		titleLabel.text = "Storage"
 		labelStack.addArrangedSubview(titleLabel)
+		
+		let trailingStack = UIStackView()
+		labelStack.addArrangedSubview(trailingStack)
+		
 		usageLabel.textColor = .gray
-		labelStack.addArrangedSubview(usageLabel)
+		trailingStack.addArrangedSubview(usageLabel)
+		
+		let usedUnitLabel = UILabel()
+		usedUnitLabel.text = " MB of "
+		usedUnitLabel.textColor = .gray
+		trailingStack.addArrangedSubview(usedUnitLabel)
+		
+		totalStorageLabel = UILabel()
+		totalStorageLabel.text = "69"
+		totalStorageLabel.textColor = .gray
+		trailingStack.addArrangedSubview(totalStorageLabel)
+		
+		let totalUnitLabel = UILabel()
+		totalUnitLabel.text = " GB used"
+		totalUnitLabel.textColor = .gray
+		trailingStack.addArrangedSubview(totalUnitLabel)
 		
 		totalBar.addSubview(otherBar)
 		totalBar.addSubview(usedBar)
+		
 		usedBar.backgroundColor = .systemRed
+		
 		otherBar.backgroundColor = .systemGray
+		
 		totalBar.backgroundColor = .black
 		totalBar.layer.cornerRadius = 3
 		totalBar.clipsToBounds = true
@@ -78,6 +104,36 @@ class StorageSettingsCell: UIStackView {
 		usedConstraint.isActive = true
 		otherConstraint = otherBar.widthAnchor.constraint(equalToConstant: 200)
 		otherConstraint.isActive = true
+		
+		let redCircle = UIView()
+		redCircle.layer.cornerRadius = 8
+		redCircle.clipsToBounds = true
+		redCircle.backgroundColor = .systemRed
+		redCircle.translatesAutoresizingMaskIntoConstraints = false
+		redCircle.heightAnchor.constraint(equalToConstant: 16).isActive = true
+		redCircle.widthAnchor.constraint(equalToConstant: 16).isActive = true
+		
+		let ssLabel = UILabel()
+		ssLabel.text = "StickerSlack Emojis"
+		ssLabel.font = .preferredFont(forTextStyle: .caption1)
+		
+		let grayCircle = UIView()
+		grayCircle.layer.cornerRadius = 8
+		grayCircle.clipsToBounds = true
+		grayCircle.backgroundColor = .systemGray
+		grayCircle.translatesAutoresizingMaskIntoConstraints = false
+		grayCircle.heightAnchor.constraint(equalToConstant: 16).isActive = true
+		grayCircle.widthAnchor.constraint(equalToConstant: 16).isActive = true
+		
+		let otherLabel = UILabel()
+		otherLabel.text = "Other Apps & Data"
+		otherLabel.font = .preferredFont(forTextStyle: .caption1)
+		
+		keyStack = UIStackView(arrangedSubviews: [redCircle, ssLabel, grayCircle, otherLabel, UIView()])
+		keyStack.heightAnchor.constraint(equalToConstant: 16).isActive = true
+		keyStack.axis = .horizontal
+		keyStack.spacing = 8
+		self.addArrangedSubview(keyStack)
 	}
 	
 	func refreshUI() {
@@ -93,6 +149,12 @@ class StorageSettingsCell: UIStackView {
 		
 		let used = Measurement(value: hoarder.usedStorage, unit: UnitInformationStorage.bytes)
 		usageLabel.text = "\(Int(used.converted(to: .megabytes).value))"
+		
+		totalStorageLabel.text = "\(Int(totalStorage.converted(to: .gigabytes).value))"
+	}
+	
+	override func didMoveToWindow() {
+		refreshUI()
 	}
 	
 	func calculateStorages() {
@@ -104,6 +166,5 @@ class StorageSettingsCell: UIStackView {
 		var availStorage: AnyObject?
 		try? (EmojiHoarder.localTrieDict as NSURL).getResourceValue(&availStorage, forKey: URLResourceKey.volumeAvailableCapacityKey)
 		otherStorage = Measurement(value: totalStorage.value-(availStorage as? Double ?? 0), unit: UnitInformationStorage.bytes)
-
 	}
 }

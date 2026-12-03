@@ -31,7 +31,7 @@ class EmojiHoarder: BaseHoarder {
 	
 	@Published var showWelcome: Bool = false
 	
-	@Published var usedStorage: Double = 0
+	@Published var usedStorage: Double = 1
 	
 	init(localOnly: Bool = false, skipIndex: Bool = false) {
 		super.init()

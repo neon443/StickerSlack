@@ -45,7 +45,7 @@ struct SettingsView: View {
 				
 				Section("Stats") {
 					StorageSettingsCellRepresentable(hoarder: hoarder)
-						.frame(minHeight: 50)
+//						.frame(minHeight: 50)
 					Text("\(hoarder.emojis.count) total Emoji")
 					Text("\(hoarder.downloadedStickers.count) downloaded Emoji")
 					if hoarder.downloadedStickers.count == hoarder.emojis.count {
