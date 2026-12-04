@@ -12,7 +12,6 @@
 		A9034534301F42DB00EFFFDF /* UIColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9034531301F42DB00EFFFDF /* UIColor.swift */; };
 		A9034536301FC41600EFFFDF /* EmojiPackImporterViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9034535301FC41600EFFFDF /* EmojiPackImporterViewController.swift */; };
 		A9034537301FC41600EFFFDF /* EmojiPackImporterViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9034535301FC41600EFFFDF /* EmojiPackImporterViewController.swift */; };
-		A9104C752EB3AE4700D160EA /* Icon.pxd in Resources */ = {isa = PBXBuildFile; fileRef = A9104C722EB3AE4700D160EA /* Icon.pxd */; };
 		A9104C762EB3AE4700D160EA /* StickerSlack.icon in Resources */ = {isa = PBXBuildFile; fileRef = A9104C732EB3AE4700D160EA /* StickerSlack.icon */; };
 		A9104C772EB3AE4700D160EA /* Icon.pxd in Resources */ = {isa = PBXBuildFile; fileRef = A9104C722EB3AE4700D160EA /* Icon.pxd */; };
 		A9104C782EB3AE4700D160EA /* StickerSlack.icon in Resources */ = {isa = PBXBuildFile; fileRef = A9104C732EB3AE4700D160EA /* StickerSlack.icon */; };
@@ -98,7 +97,6 @@
 		A98FA65C2FF3B29700D50212 /* EmojiTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A98FA65A2FF3B29700D50212 /* EmojiTableView.swift */; };
 		A98FA6612FF3BD5400D50212 /* EmojiCollectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A98FA6602FF3BD5400D50212 /* EmojiCollectionView.swift */; };
 		A98FA6622FF3BD5400D50212 /* EmojiCollectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A98FA6602FF3BD5400D50212 /* EmojiCollectionView.swift */; };
-		A99589AF2F5E0D83003A4A8C /* image.png in Resources */ = {isa = PBXBuildFile; fileRef = A99589AE2F5E0D83003A4A8C /* image.png */; };
 		A99589B02F5E0D83003A4A8C /* image.png in Resources */ = {isa = PBXBuildFile; fileRef = A99589AE2F5E0D83003A4A8C /* image.png */; };
 		A99589B12F5E0D83003A4A8C /* image.png in Resources */ = {isa = PBXBuildFile; fileRef = A99589AE2F5E0D83003A4A8C /* image.png */; };
 		A995D95B2F6EBBDD0043E5F5 /* TestStructures.swift in Sources */ = {isa = PBXBuildFile; fileRef = A995D95A2F6EBBDD0043E5F5 /* TestStructures.swift */; };
@@ -108,6 +106,10 @@
 		A9A7A45E2F6956B700BB84C6 /* StickerType.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9BE30EB2F5AFE1E00A57668 /* StickerType.swift */; };
 		A9A7A4682F6AA17C00BB84C6 /* Int.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9A7A4672F6AA17C00BB84C6 /* Int.swift */; };
 		A9A7A4692F6AA17C00BB84C6 /* Int.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9A7A4672F6AA17C00BB84C6 /* Int.swift */; };
+		A9B4A53130C2C764001AD7E0 /* UIImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9B4A53030C2C764001AD7E0 /* UIImage.swift */; };
+		A9B4A53230C2C764001AD7E0 /* UIImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9B4A53030C2C764001AD7E0 /* UIImage.swift */; };
+		A9B4A53330C2C764001AD7E0 /* UIImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9B4A53030C2C764001AD7E0 /* UIImage.swift */; };
+		A9B4A53530C2CD37001AD7E0 /* birb.webp in Resources */ = {isa = PBXBuildFile; fileRef = A9B4A53430C2CD37001AD7E0 /* birb.webp */; };
 		A9B9A82E2EB2CCBE004C9245 /* StickerSlackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9B9A82C2EB2CCBE004C9245 /* StickerSlackTests.swift */; };
 		A9B9A82F2EB2CCED004C9245 /* EmojiHoarder.swift in Sources */ = {isa = PBXBuildFile; fileRef = A949B1F72EA04F2300215164 /* EmojiHoarder.swift */; };
 		A9B9A8302EB2CD0B004C9245 /* Emoji.swift in Sources */ = {isa = PBXBuildFile; fileRef = A924C3712EA9127200F20781 /* Emoji.swift */; };
@@ -275,6 +277,8 @@
 		A99589AE2F5E0D83003A4A8C /* image.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = image.png; sourceTree = "<group>"; };
 		A995D95A2F6EBBDD0043E5F5 /* TestStructures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestStructures.swift; sourceTree = "<group>"; };
 		A9A7A4672F6AA17C00BB84C6 /* Int.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Int.swift; sourceTree = "<group>"; };
+		A9B4A53030C2C764001AD7E0 /* UIImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIImage.swift; sourceTree = "<group>"; };
+		A9B4A53430C2CD37001AD7E0 /* birb.webp */ = {isa = PBXFileReference; lastKnownFileType = file; path = birb.webp; sourceTree = "<group>"; };
 		A9B9A8232EB2CCB5004C9245 /* StickerSlackTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = StickerSlackTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A9B9A82C2EB2CCBE004C9245 /* StickerSlackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StickerSlackTests.swift; sourceTree = "<group>"; };
 		A9BBC5172EB8FA4500FFE82F /* ViewModifiers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModifiers.swift; sourceTree = "<group>"; };
@@ -363,6 +367,7 @@
 				A9BBC5172EB8FA4500FFE82F /* ViewModifiers.swift */,
 				A9034531301F42DB00EFFFDF /* UIColor.swift */,
 				A9DB1DCA303DBAF30007C177 /* CGFloat.swift */,
+				A9B4A53030C2C764001AD7E0 /* UIImage.swift */,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
@@ -444,6 +449,7 @@
 		A949B1D62EA04C0B00215164 = {
 			isa = PBXGroup;
 			children = (
+				A9B4A53430C2CD37001AD7E0 /* birb.webp */,
 				A9E2ECD72EB74CE00038B2D6 /* Config.xcconfig */,
 				A949B1F22EA04E8200215164 /* StickerSlack */,
 				A9104C742EB3AE4700D160EA /* Resources */,
@@ -736,10 +742,9 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A9B4A53530C2CD37001AD7E0 /* birb.webp in Resources */,
 				A9104C762EB3AE4700D160EA /* StickerSlack.icon in Resources */,
 				A949B1F32EA04E8200215164 /* Assets.xcassets in Resources */,
-				A9104C752EB3AE4700D160EA /* Icon.pxd in Resources */,
-				A99589AF2F5E0D83003A4A8C /* image.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -804,6 +809,7 @@
 				A917BAD12F9B7B68008DB31E /* PlainEmojiCollectionViewCell.swift in Sources */,
 				A9C52F6D2F8988CE00078588 /* EmptyCollectionView.swift in Sources */,
 				A9C52F752F89A93D00078588 /* URL.swift in Sources */,
+				A9B4A53330C2C764001AD7E0 /* UIImage.swift in Sources */,
 				A9CD6C352EDDE22800B7F421 /* EmojiPackDetailView.swift in Sources */,
 				A9F7B3812F8951210071F198 /* EmojiPackImporterView.swift in Sources */,
 				A99C4B8D2FF2E8D30070CBA5 /* TabbedContentView.swift in Sources */,
@@ -868,6 +874,7 @@
 				A9C52F6C2F8988CE00078588 /* EmptyCollectionView.swift in Sources */,
 				A9C52F772F89A9BF00078588 /* URL.swift in Sources */,
 				A96D599A3013DE140086948E /* Int.swift in Sources */,
+				A9B4A53130C2C764001AD7E0 /* UIImage.swift in Sources */,
 				A9A7A45E2F6956B700BB84C6 /* StickerType.swift in Sources */,
 				A9D6A8212F7014AE00F198FB /* TestStructures.swift in Sources */,
 				A9BBC5192EB8FA4500FFE82F /* ViewModifiers.swift in Sources */,
@@ -943,6 +950,7 @@
 				A9B9A8322EB2CD29004C9245 /* SlackResponse.swift in Sources */,
 				A957C1782ECD008E00EA3EE9 /* Bundle.swift in Sources */,
 				A921C2E02ED067BB00E57B1A /* WelcomeView.swift in Sources */,
+				A9B4A53230C2C764001AD7E0 /* UIImage.swift in Sources */,
 				A9B9A82E2EB2CCBE004C9245 /* StickerSlackTests.swift in Sources */,
 				A917BACE2F9B787B008DB31E /* EmojiCollectionViewRepresentable.swift in Sources */,
 				A9B9A8312EB2CD14004C9245 /* FilterCategory.swift in Sources */,

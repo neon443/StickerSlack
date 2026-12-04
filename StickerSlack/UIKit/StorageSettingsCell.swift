@@ -157,7 +157,7 @@ class StorageSettingsCell: UIStackView {
 		let used = Measurement(value: hoarder.usedStorage, unit: UnitInformationStorage.bytes)
 		usageLabel.text = "\(Int(used.converted(to: .megabytes).value))"
 		
-		totalStorageLabel.text = "\(Int(totalStorage.converted(to: .gigabytes).value))"
+		totalStorageLabel.text = "\(Int(totalStorage.converted(to: .gigabytes).value.rounded()))"
 	}
 	
 	override func didMoveToWindow() {
