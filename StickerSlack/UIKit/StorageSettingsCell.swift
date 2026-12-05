@@ -58,21 +58,25 @@ class StorageSettingsCell: UIStackView {
 		labelStack.addArrangedSubview(trailingStack)
 		
 		usageLabel.textColor = .gray
+		usageLabel.font = .preferredFont(forTextStyle: .subheadline)
 		trailingStack.addArrangedSubview(usageLabel)
 		
 		let usedUnitLabel = UILabel()
 		usedUnitLabel.text = " MB of "
 		usedUnitLabel.textColor = .gray
+		usedUnitLabel.font = .preferredFont(forTextStyle: .subheadline)
 		trailingStack.addArrangedSubview(usedUnitLabel)
 		
 		totalStorageLabel = UILabel()
 		totalStorageLabel.text = "69"
 		totalStorageLabel.textColor = .gray
+		totalStorageLabel.font = .preferredFont(forTextStyle: .subheadline)
 		trailingStack.addArrangedSubview(totalStorageLabel)
 		
 		let totalUnitLabel = UILabel()
 		totalUnitLabel.text = " GB used"
 		totalUnitLabel.textColor = .gray
+		totalUnitLabel.font = .preferredFont(forTextStyle: .subheadline)
 		trailingStack.addArrangedSubview(totalUnitLabel)
 		
 		totalBar.addSubview(otherBar)
