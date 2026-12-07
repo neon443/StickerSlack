@@ -110,6 +110,12 @@
 		A9B4A53230C2C764001AD7E0 /* UIImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9B4A53030C2C764001AD7E0 /* UIImage.swift */; };
 		A9B4A53330C2C764001AD7E0 /* UIImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9B4A53030C2C764001AD7E0 /* UIImage.swift */; };
 		A9B4A53530C2CD37001AD7E0 /* birb.webp in Resources */ = {isa = PBXBuildFile; fileRef = A9B4A53430C2CD37001AD7E0 /* birb.webp */; };
+		A9B4A54130C6F94A001AD7E0 /* YYImageCoder.m in Sources */ = {isa = PBXBuildFile; fileRef = A9B4A53D30C6F94A001AD7E0 /* YYImageCoder.m */; };
+		A9B4A54230C6F94A001AD7E0 /* YYAnimatedImageView.m in Sources */ = {isa = PBXBuildFile; fileRef = A9B4A53730C6F94A001AD7E0 /* YYAnimatedImageView.m */; };
+		A9B4A54330C6F94A001AD7E0 /* YYImage.m in Sources */ = {isa = PBXBuildFile; fileRef = A9B4A53B30C6F94A001AD7E0 /* YYImage.m */; };
+		A9B4A54430C6F94A001AD7E0 /* YYFrameImage.m in Sources */ = {isa = PBXBuildFile; fileRef = A9B4A53930C6F94A001AD7E0 /* YYFrameImage.m */; };
+		A9B4A54530C6F94A001AD7E0 /* YYSpriteSheetImage.m in Sources */ = {isa = PBXBuildFile; fileRef = A9B4A53F30C6F94A001AD7E0 /* YYSpriteSheetImage.m */; };
+		A9B4A54730C6F955001AD7E0 /* WebP.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A9B4A54630C6F955001AD7E0 /* WebP.framework */; };
 		A9B9A82E2EB2CCBE004C9245 /* StickerSlackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9B9A82C2EB2CCBE004C9245 /* StickerSlackTests.swift */; };
 		A9B9A82F2EB2CCED004C9245 /* EmojiHoarder.swift in Sources */ = {isa = PBXBuildFile; fileRef = A949B1F72EA04F2300215164 /* EmojiHoarder.swift */; };
 		A9B9A8302EB2CD0B004C9245 /* Emoji.swift in Sources */ = {isa = PBXBuildFile; fileRef = A924C3712EA9127200F20781 /* Emoji.swift */; };
@@ -279,6 +285,17 @@
 		A9A7A4672F6AA17C00BB84C6 /* Int.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Int.swift; sourceTree = "<group>"; };
 		A9B4A53030C2C764001AD7E0 /* UIImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIImage.swift; sourceTree = "<group>"; };
 		A9B4A53430C2CD37001AD7E0 /* birb.webp */ = {isa = PBXFileReference; lastKnownFileType = file; path = birb.webp; sourceTree = "<group>"; };
+		A9B4A53630C6F94A001AD7E0 /* YYAnimatedImageView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYAnimatedImageView.h; sourceTree = "<group>"; };
+		A9B4A53730C6F94A001AD7E0 /* YYAnimatedImageView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYAnimatedImageView.m; sourceTree = "<group>"; };
+		A9B4A53830C6F94A001AD7E0 /* YYFrameImage.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYFrameImage.h; sourceTree = "<group>"; };
+		A9B4A53930C6F94A001AD7E0 /* YYFrameImage.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYFrameImage.m; sourceTree = "<group>"; };
+		A9B4A53A30C6F94A001AD7E0 /* YYImage.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYImage.h; sourceTree = "<group>"; };
+		A9B4A53B30C6F94A001AD7E0 /* YYImage.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYImage.m; sourceTree = "<group>"; };
+		A9B4A53C30C6F94A001AD7E0 /* YYImageCoder.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYImageCoder.h; sourceTree = "<group>"; };
+		A9B4A53D30C6F94A001AD7E0 /* YYImageCoder.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYImageCoder.m; sourceTree = "<group>"; };
+		A9B4A53E30C6F94A001AD7E0 /* YYSpriteSheetImage.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYSpriteSheetImage.h; sourceTree = "<group>"; };
+		A9B4A53F30C6F94A001AD7E0 /* YYSpriteSheetImage.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYSpriteSheetImage.m; sourceTree = "<group>"; };
+		A9B4A54630C6F955001AD7E0 /* WebP.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = WebP.framework; sourceTree = "<group>"; };
 		A9B9A8232EB2CCB5004C9245 /* StickerSlackTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = StickerSlackTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A9B9A82C2EB2CCBE004C9245 /* StickerSlackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StickerSlackTests.swift; sourceTree = "<group>"; };
 		A9BBC5172EB8FA4500FFE82F /* ViewModifiers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModifiers.swift; sourceTree = "<group>"; };
@@ -321,6 +338,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A9B4A54730C6F955001AD7E0 /* WebP.framework in Frameworks */,
 				A924C3782EA9225800F20781 /* Haptics in Frameworks */,
 				A97D3E7E2FA5235300BF3273 /* Haptics in Frameworks */,
 			);
@@ -453,6 +471,7 @@
 				A9E2ECD72EB74CE00038B2D6 /* Config.xcconfig */,
 				A949B1F22EA04E8200215164 /* StickerSlack */,
 				A9104C742EB3AE4700D160EA /* Resources */,
+				A9B4A54030C6F94A001AD7E0 /* YYImage */,
 				A986A6CC2EB659E000B6E0FA /* StickerSlackiMessageApp */,
 				A9B9A82D2EB2CCBE004C9245 /* StickerSlackTests */,
 				A969D6922EA3E86500399C05 /* Frameworks */,
@@ -576,6 +595,24 @@
 				A9034535301FC41600EFFFDF /* EmojiPackImporterViewController.swift */,
 			);
 			path = EmojiPacks;
+			sourceTree = "<group>";
+		};
+		A9B4A54030C6F94A001AD7E0 /* YYImage */ = {
+			isa = PBXGroup;
+			children = (
+				A9B4A54630C6F955001AD7E0 /* WebP.framework */,
+				A9B4A53630C6F94A001AD7E0 /* YYAnimatedImageView.h */,
+				A9B4A53730C6F94A001AD7E0 /* YYAnimatedImageView.m */,
+				A9B4A53830C6F94A001AD7E0 /* YYFrameImage.h */,
+				A9B4A53930C6F94A001AD7E0 /* YYFrameImage.m */,
+				A9B4A53A30C6F94A001AD7E0 /* YYImage.h */,
+				A9B4A53B30C6F94A001AD7E0 /* YYImage.m */,
+				A9B4A53C30C6F94A001AD7E0 /* YYImageCoder.h */,
+				A9B4A53D30C6F94A001AD7E0 /* YYImageCoder.m */,
+				A9B4A53E30C6F94A001AD7E0 /* YYSpriteSheetImage.h */,
+				A9B4A53F30C6F94A001AD7E0 /* YYSpriteSheetImage.m */,
+			);
+			path = YYImage;
 			sourceTree = "<group>";
 		};
 		A9B9A82D2EB2CCBE004C9245 /* StickerSlackTests */ = {
@@ -793,6 +830,11 @@
 				A9D53AEE2FFB0E83001C1BB9 /* EmojiPackListView.swift in Sources */,
 				A9E8C7A62FF7C34A009A38B5 /* EmojiPackDetailViewRepresentable.swift in Sources */,
 				A9EB72392EB93FDB00658CEB /* EmojiTableViewRepresentable.swift in Sources */,
+				A9B4A54130C6F94A001AD7E0 /* YYImageCoder.m in Sources */,
+				A9B4A54230C6F94A001AD7E0 /* YYAnimatedImageView.m in Sources */,
+				A9B4A54330C6F94A001AD7E0 /* YYImage.m in Sources */,
+				A9B4A54430C6F94A001AD7E0 /* YYFrameImage.m in Sources */,
+				A9B4A54530C6F94A001AD7E0 /* YYSpriteSheetImage.m in Sources */,
 				A98BD15D2FF5242700ADC264 /* EmojiPackPreview.swift in Sources */,
 				A955B3EE2EC22C4A00E1732D /* DownloadedView.swift in Sources */,
 				A949B1FB2EA0518800215164 /* SlackResponse.swift in Sources */,
@@ -1120,6 +1162,10 @@
 				ENABLE_ON_DEMAND_RESOURCES = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/YYImage",
+				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = StickerSlack/Info.plist;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
@@ -1172,6 +1218,10 @@
 				ENABLE_ON_DEMAND_RESOURCES = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/YYImage",
+				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = StickerSlack/Info.plist;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
