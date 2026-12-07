@@ -136,6 +136,10 @@ class EmojiPackDetailViewController: UIViewController {
 //				self.renamePack()
 				let trayImage = UIImage(named: "tray")!
 				let birb = FileManager.default.contents(atPath: Bundle.main.url(forResource: "birb", withExtension: "webp")!.safePath)
+				let image = hoarder.trie.dict[self.pack.items.first!]!.image!
+				guard let encoder = YYImageEncoder(type: YYImageType.webP) else { fatalError() }
+				encoder.addImage(with: image.pngData()!, duration: 1)
+				let webpdata = encoder.encode()
 				let wastickerpack = WAStickerPack(
 					ios_app_store_link: "",
 					android_play_store_link: "",
@@ -144,7 +148,7 @@ class EmojiPackDetailViewController: UIViewController {
 					publisher: "me",
 					tray_image: trayImage.pngData()!.base64EncodedString(),
 //					stickers: pack.items.map({ WASticker(image_data: hoarder.trie.dict[$0]!.image!.pngData()!.base64EncodedString()) }),
-					stickers: Array(repeating: WASticker(image_data: birb!.base64EncodedString()), count: 4),
+					stickers: Array(repeating: WASticker(image_data: webpdata!.base64EncodedString()), count: 4),
 					animated_sticker_pack: false
 				)
 				let json = try! JSONEncoder().encode(wastickerpack)
