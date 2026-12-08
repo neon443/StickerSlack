@@ -12,7 +12,7 @@ class MessagesToolbarView: UIStackView {
 	var labelTitle: UILabel
 	var labelSubTitle: UILabel
 	
-	var goView: UIVisualEffectView
+//	var goView: UIVisualEffectView
 	var goButton: UIButton
 	
 	init() {
@@ -29,19 +29,29 @@ class MessagesToolbarView: UIStackView {
 		}
 		labelView.effect = effect
 		
-		self.goView = UIVisualEffectView(effect: nil)
-		var effect2: UIVisualEffect
-		if #available(iOS 19, *) {
-			let glassEffect = UIGlassEffect()
-			glassEffect.isInteractive = true
-			glassEffect.tintColor = .accent
-			effect2 = glassEffect
-		} else {
-			effect2 = UIBlurEffect(style: .systemThinMaterial)
-		}
-		goView.effect = effect2
+//		self.goView = UIVisualEffectView(effect: nil)
+//		var effect2: UIVisualEffect
+//		if #available(iOS 19, *) {
+//			let glassEffect = UIGlassEffect()
+//			glassEffect.isInteractive = true
+////			glassEffect.tintColor = .accent
+//			effect2 = glassEffect
+//		} else {
+//			effect2 = UIBlurEffect(style: .systemThinMaterial)
+//		}
+//		goView.effect = effect2
 		
-		self.goButton = UIButton(type: .custom)
+		var config: UIButton.Configuration
+		if #available(iOS 19, *) {
+			config = .prominentClearGlass()
+		} else {
+			config = .filled()
+		}
+		config.title = "Add"
+		config.cornerStyle = .capsule
+		config.baseBackgroundColor = .accent
+		config.buttonSize = .large
+		self.goButton = UIButton(configuration: config)
 		
 		super.init(frame: .zero)
 		
@@ -75,19 +85,20 @@ class MessagesToolbarView: UIStackView {
 		labelSubTitle.textAlignment = .center
 		labelSubTitle.font = .preferredFont(forTextStyle: .caption1)
 		
-		goView.layer.masksToBounds = true
-		goButton.setImage(UIImage(named: "arrow.up.right.square"), for: .normal)
-		goView.contentView.addSubview(goButton)
+//		goView.layer.masksToBounds = true
+//		goButton.setImage(UIImage(named: "arrow.up.right.square"), for: .normal)
+		goButton.addTarget(self, action: #selector(jumpToPack), for: .touchUpInside)
+//		goView.contentView.addSubview(goButton)
 		goButton.translatesAutoresizingMaskIntoConstraints = false
 		NSLayoutConstraint.activate([
-			goButton.widthAnchor.constraint(equalTo: goView.contentView.widthAnchor),
-			goButton.heightAnchor.constraint(equalTo: goView.contentView.heightAnchor),
+//			goButton.widthAnchor.constraint(equalTo: goView.contentView.widthAnchor),
+//			goButton.heightAnchor.constraint(equalTo: goView.contentView.heightAnchor),
 			
 //			goView.contentView.heightAnchor.constraint(equalTo: labelView.heightAnchor),
-			goView.contentView.widthAnchor.constraint(equalTo: goView.contentView.heightAnchor)
+			goButton.widthAnchor.constraint(equalTo: goButton.heightAnchor)
 		])
 		
-		self.addArrangedSubview(goView)
+		self.addArrangedSubview(goButton)
 		self.addArrangedSubview(labelView)
 	}
 	
@@ -95,9 +106,17 @@ class MessagesToolbarView: UIStackView {
 		
 	}
 	
+	@objc func jumpToPack() {
+		guard let superview,
+			  let browserView = superview as? StickerBrowserViewController,
+			  let pack = browserView.pack else { return }
+		let url = URL(string: "stickerslack://view.pack/\(pack.id.uuidString)")
+//		UIApplication.shared.open(<#T##url: URL##URL#>)
+	}
+	
 	override func layoutSubviews() {
 		super.layoutSubviews()
-		goView.layer.cornerRadius = goView.frame.height/4
+		goButton.layer.cornerRadius = goButton.frame.height/4
 		labelView.layer.cornerRadius = labelView.frame.height/4
 	}
 }

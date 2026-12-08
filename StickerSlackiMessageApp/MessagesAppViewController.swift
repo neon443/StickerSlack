@@ -26,8 +26,10 @@ class MessagesAppViewController: MSMessagesAppViewController {
 		let selPack: EmojiPack?
 		if selRow == -1 {
 			selPack = nil
-		} else {
+		} else if emojiHoarder.emojiPacks.indices.contains(selRow) {
 			selPack = emojiHoarder.emojiPacks[selRow]
+		} else {
+			selPack = nil
 		}
 		self.browserView = StickerBrowserViewController(emojiHoarder: emojiHoarder, pack: selPack)
 		

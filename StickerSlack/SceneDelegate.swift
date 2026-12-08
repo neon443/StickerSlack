@@ -35,19 +35,27 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 		
 		guard UIApplication.shared.canOpenURL(context.url) else { return }
 		guard let rootViewController = window?.rootViewController else { return }
-
-		guard var imported = EmojiPack(fromShareLink: context.url) else { return }
-		let importView = EmojiPackImporterViewController(emojiHoarder: StickerSlackApp.emojiHoarder, pack: imported)
 		
-		if let sheet = importView.sheetPresentationController {
-			sheet.detents = [.large()]
-			sheet.prefersScrollingExpandsWhenScrolledToEdge = false
-			sheet.prefersEdgeAttachedInCompactHeight = true
-			sheet.widthFollowsPreferredContentSizeWhenEdgeAttached = true
-			sheet.prefersGrabberVisible = true
+		guard let host = context.url.safeHost else { return }
+		
+		if host == "shared.pack" {
+			guard var imported = EmojiPack(fromShareLink: context.url) else { return }
+			let importView = EmojiPackImporterViewController(emojiHoarder: StickerSlackApp.emojiHoarder, pack: imported)
+			
+			if let sheet = importView.sheetPresentationController {
+				sheet.detents = [.large()]
+				sheet.prefersScrollingExpandsWhenScrolledToEdge = false
+				sheet.prefersEdgeAttachedInCompactHeight = true
+				sheet.widthFollowsPreferredContentSizeWhenEdgeAttached = true
+				sheet.prefersGrabberVisible = true
+			}
+			
+			rootViewController.present(importView, animated: true)
+		} else if host == "view.pack" {
+			guard let index = StickerSlackApp.emojiHoarder.emojiPacks.firstIndex(where: { $0.id.uuidString == context.url.lastPathComponent }) else { return }
+			guard let tabbedContentView = window?.rootViewController as? TabbedContentView else { return }
+			tabbedContentView.selectedIndex = 1
 		}
-		
-		rootViewController.present(importView, animated: true)
 	}
 	
 	func sceneDidDisconnect(_ scene: UIScene) {

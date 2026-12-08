@@ -10,24 +10,30 @@ import UIKit
 import SwiftUI
 
 final class TabbedContentView: UITabBarController, UITabBarControllerDelegate {
+	var browse: BrowseViewController!
+	var packs: EmojiPackManagerController!
+	var downloaded: DownloadedViewController!
+	var search: SearchViewController!
+	var settings: UIHostingController<SettingsView>!
+	
 	func setupTabs(with emojiHoarder: EmojiHoarder) {
 		self.delegate = self
 		
-		let browse = BrowseViewController(emojiHoarder: emojiHoarder)
+		browse = BrowseViewController(emojiHoarder: emojiHoarder)
 		browse.tabBarItem = UITabBarItem(title: "Browse", image: UIImage(systemName: "square.grid.2x2.fill"), tag: 0)
 		
-		let packs = EmojiPackManagerController(emojiHoarder: emojiHoarder)
+		packs = EmojiPackManagerController(emojiHoarder: emojiHoarder)
 		packs.tabBarItem = UITabBarItem(title: "Packs", image: UIImage(systemName: "square.stack.3d.up.fill"), tag: 1)
 		
-		let downloaded = DownloadedViewController(emojiHoarder: emojiHoarder)
+		downloaded = DownloadedViewController(emojiHoarder: emojiHoarder)
 		downloaded.tabBarItem = UITabBarItem(title: "Downloaded", image: UIImage(systemName: "arrow.down.circle.fill"), tag: 2)
 		
-		let search = SearchViewController(emojiHoarder: emojiHoarder)
+		search = SearchViewController(emojiHoarder: emojiHoarder)
 		search.tabBarItem = UITabBarItem(tabBarSystemItem: .search, tag: 3)
 		
 		
 		let settingsView = SettingsView(hoarder: emojiHoarder)
-		let settings = UIHostingController(rootView: settingsView)
+		settings = UIHostingController(rootView: settingsView)
 		settings.tabBarItem = UITabBarItem(title: "Settings", image: UIImage(systemName: "gear"), tag: 4)
 		
 		self.setViewControllers([browse, packs, downloaded, search, settings], animated: false)
