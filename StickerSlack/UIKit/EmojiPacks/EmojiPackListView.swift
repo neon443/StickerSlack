@@ -55,6 +55,17 @@ class EmojiPackListView: UITableViewController {
 		self.present(alert, animated: true)
 	}
 	
+	@objc func addFromClip() {
+		if let shareLink = UIPasteboard.general.url,
+		let newPack = EmojiPack(fromShareLink: shareLink) {
+			emojiHoarder.addEmojiPack(newPack)
+		}
+		self.tableView.insertRows(
+			at: [IndexPath(row: tableView(self.tableView, numberOfRowsInSection: 0)-1, section: 0)],
+			with: .automatic
+		)
+	}
+	
 	@objc func addPack() {
 		emojiHoarder.newEmojiPack()
 		self.tableView.insertRows(
@@ -140,12 +151,20 @@ class EmojiPackListView: UITableViewController {
 		self.tableView.allowsMultipleSelectionDuringEditing = true
 		self.navigationItem.title = "Packs"
 		
-		self.navigationItem.leftBarButtonItem = UIBarButtonItem(
-			image: UIImage(systemName: "plus"),
-			style: .plain,
-			target: self,
-			action: #selector(addPack)
-		)
+		self.navigationItem.leftBarButtonItems = [
+			UIBarButtonItem(
+				image: UIImage(systemName: "plus"),
+				style: .plain,
+				target: self,
+				action: #selector(addPack)
+			),
+			UIBarButtonItem(
+				image: UIImage(systemName: "square.and.arrow.down"),
+				style: .plain,
+				target: self,
+				action: #selector(addFromClip)
+			)
+		]
 		
 		self.navigationItem.rightBarButtonItem = self.editButtonItem
 		self.selectCountButton = UIBarButtonItem(title: "X", style: .plain, target: self, action: nil)

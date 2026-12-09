@@ -134,21 +134,21 @@ class EmojiPackDetailViewController: UIViewController {
 			image: UIImage(systemName: "pencil")!,
 			handler: { action in
 //				self.renamePack()
-				let trayImage = UIImage(named: "tray")!
-				let birb = FileManager.default.contents(atPath: Bundle.main.url(forResource: "birb", withExtension: "webp")!.safePath)
-				let image = hoarder.trie.dict[self.pack.items.first!]!.image!
-				guard let encoder = YYImageEncoder(type: YYImageType.webP) else { fatalError() }
-				encoder.addImage(with: image.pngData()!, duration: 1)
-				let webpdata = encoder.encode()
+				let trayImage = StickerSlackApp.emojiHoarder.trie.dict[self.pack.items.first!]!.image!.resizeImage(to: WALimits.TrayImageDimensions)
 				let wastickerpack = WAStickerPack(
 					ios_app_store_link: "",
 					android_play_store_link: "",
-					identifier: "com",
-					name: "w birb",
-					publisher: "me",
+					identifier: self.pack.id.uuidString,
+					name: self.pack.name,
+					publisher: "StickerSlack",
 					tray_image: trayImage.pngData()!.base64EncodedString(),
-//					stickers: pack.items.map({ WASticker(image_data: hoarder.trie.dict[$0]!.image!.pngData()!.base64EncodedString()) }),
-					stickers: Array(repeating: WASticker(image_data: webpdata!.base64EncodedString()), count: 4),
+					stickers: self.pack.items.map({
+						let image = hoarder.trie.dict[$0]!.image!.resizeImage(to: WALimits.ImageDimensions)
+						guard let encoder = YYImageEncoder(type: YYImageType.webP) else { fatalError() }
+						encoder.addImage(with: image.pngData()!, duration: 0)
+						let webpdata = encoder.encode()
+						return WASticker(image_data: webpdata!.base64EncodedString())
+					}),
 					animated_sticker_pack: false
 				)
 				let json = try! JSONEncoder().encode(wastickerpack)
