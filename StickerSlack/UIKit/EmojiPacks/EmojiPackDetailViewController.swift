@@ -23,6 +23,7 @@ class EmojiPackDetailViewController: UIViewController {
 	var adderSheetButton: UIBarButtonItem!
 	var downloadButton: UIAction!
 	var renameButton: UIAction!
+	var exportToWAButton: UIAction!
 	var shareButton: UIAction!
 	
 	var searchView: SearchViewController
@@ -133,40 +134,48 @@ class EmojiPackDetailViewController: UIViewController {
 			title: "Rename",
 			image: UIImage(systemName: "pencil")!,
 			handler: { action in
-//				self.renamePack()
-				let trayImage = StickerSlackApp.emojiHoarder.trie.dict[self.pack.items.first!]!.image!.resizeImage(to: WALimits.TrayImageDimensions)
-				let wastickerpack = WAStickerPack(
-					ios_app_store_link: "",
-					android_play_store_link: "",
-					identifier: self.pack.id.uuidString,
-					name: self.pack.name,
-					publisher: "StickerSlack",
-					tray_image: trayImage.pngData()!.base64EncodedString(),
-					stickers: self.pack.items.map({
-						let image = hoarder.trie.dict[$0]!.image!.resizeImage(to: WALimits.ImageDimensions)
-						guard let encoder = YYImageEncoder(type: YYImageType.webP) else { fatalError() }
-						encoder.addImage(with: image.pngData()!, duration: image.duration)
-						let webpdata = encoder.encode()
-						return WASticker(image_data: webpdata!.base64EncodedString())
-					}),
-					animated_sticker_pack: false
-				)
-				let json = try! JSONEncoder().encode(wastickerpack)
-				print(json)
-				
-				UIPasteboard.general.setItems(
-					[["net.whatsapp.third-party.sticker-pack": json]],
-					options: [
-						UIPasteboard.OptionsKey.localOnly: true,
-						UIPasteboard.OptionsKey.expirationDate: NSDate(timeIntervalSinceNow: 120)
-					]
-				)
-				
-				DispatchQueue.main.async {
-					UIApplication.shared.open(URL(string: "whatsapp://stickerpack")!)
-				}
-			
+				self.renamePack()
 		})
+		self.exportToWAButton = UIAction(
+			title: "Export to WhatsApp",
+			image: UIImage(named: "WhatsApp.logo"),
+			handler: { action in
+				let trayImage = StickerSlackApp.emojiHoarder.trie.dict[self.pack.items.first!]!.image!
+				Task.detached {
+					let trayImageResized = await trayImage.resizeImage(to: WALimits.TrayImageDimensions)
+					let wastickerpack = await WAStickerPack(
+						ios_app_store_link: "",
+						android_play_store_link: "",
+						identifier: self.pack.id.uuidString,
+						name: self.pack.name,
+						publisher: "StickerSlack",
+						tray_image: trayImageResized.pngData()!.base64EncodedString(),
+						stickers: self.pack.items.map({
+							let image = hoarder.trie.dict[$0]!.image!.resizeImage(to: WALimits.ImageDimensions)
+							guard let encoder = YYImageEncoder(type: YYImageType.webP) else { fatalError() }
+							encoder.addImage(with: image.pngData()!, duration: image.duration)
+							let webpdata = encoder.encode()
+							return WASticker(image_data: webpdata!.base64EncodedString())
+						}),
+						animated_sticker_pack: false
+					)
+					let json = try! JSONEncoder().encode(wastickerpack)
+					print(json)
+					
+					UIPasteboard.general.setItems(
+						[["net.whatsapp.third-party.sticker-pack": json]],
+						options: [
+							UIPasteboard.OptionsKey.localOnly: true,
+							UIPasteboard.OptionsKey.expirationDate: NSDate(timeIntervalSinceNow: 120)
+						]
+					)
+					
+					DispatchQueue.main.async {
+						UIApplication.shared.open(URL(string: "whatsapp://stickerpack")!)
+					}
+				}
+			}
+		)
 		self.downloadButton = UIAction(title: "", image: UIImage(systemName: "")) { action in
 			self.downloadButtonAction()
 		}
@@ -281,7 +290,7 @@ class EmojiPackDetailViewController: UIViewController {
 			}
 			items.append(self.adderSheetButton)
 		} else {
-			let shareMenu = UIMenu(options: .displayInline, children: [shareButton])
+			let shareMenu = UIMenu(options: .displayInline, children: [exportToWAButton, shareButton])
 			let menu = UIMenu(children: [downloadButton, renameButton, shareMenu])
 			let dotdotdotButton = UIBarButtonItem(
 				title: "menu",

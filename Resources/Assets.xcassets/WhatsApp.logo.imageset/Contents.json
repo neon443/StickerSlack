@@ -1,7 +1,7 @@
 {
   "images" : [
     {
-      "filename" : "giphy black.png",
+      "filename" : "light.svg",
       "idiom" : "universal"
     },
     {
@@ -11,7 +11,7 @@
           "value" : "dark"
         }
       ],
-      "filename" : "giphy.png",
+      "filename" : "dark.svg",
       "idiom" : "universal"
     }
   ],
