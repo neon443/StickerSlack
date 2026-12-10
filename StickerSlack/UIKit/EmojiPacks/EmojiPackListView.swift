@@ -57,13 +57,13 @@ class EmojiPackListView: UITableViewController {
 	
 	@objc func addFromClip() {
 		if let shareLink = UIPasteboard.general.url,
-		let newPack = EmojiPack(fromShareLink: shareLink) {
+		   let newPack = EmojiPack(fromShareLink: shareLink) {
 			emojiHoarder.addEmojiPack(newPack)
+			self.tableView.insertRows(
+				at: [IndexPath(row: tableView(self.tableView, numberOfRowsInSection: 0)-1, section: 0)],
+				with: .automatic
+			)
 		}
-		self.tableView.insertRows(
-			at: [IndexPath(row: tableView(self.tableView, numberOfRowsInSection: 0)-1, section: 0)],
-			with: .automatic
-		)
 	}
 	
 	@objc func addPack() {

@@ -145,7 +145,7 @@ class EmojiPackDetailViewController: UIViewController {
 					stickers: self.pack.items.map({
 						let image = hoarder.trie.dict[$0]!.image!.resizeImage(to: WALimits.ImageDimensions)
 						guard let encoder = YYImageEncoder(type: YYImageType.webP) else { fatalError() }
-						encoder.addImage(with: image.pngData()!, duration: 0)
+						encoder.addImage(with: image.pngData()!, duration: image.duration)
 						let webpdata = encoder.encode()
 						return WASticker(image_data: webpdata!.base64EncodedString())
 					}),
