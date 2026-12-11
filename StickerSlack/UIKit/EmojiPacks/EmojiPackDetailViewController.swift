@@ -140,6 +140,8 @@ class EmojiPackDetailViewController: UIViewController {
 			title: "Export to WhatsApp",
 			image: UIImage(named: "WhatsApp.logo"),
 			handler: { action in
+				guard self.sheetPresentationController != nil else { return }
+//				self.present(<#T##viewControllerToPresent: UIViewController##UIViewController#>, animated: true)
 				let trayImage = StickerSlackApp.emojiHoarder.trie.dict[self.pack.items.first!]!.image!
 				Task.detached {
 					let trayImageResized = await trayImage.resizeImage(to: WALimits.TrayImageDimensions)

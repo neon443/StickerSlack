@@ -41,6 +41,8 @@
 		A931FBD730C1762D00AB3CC6 /* WAStickerPack.swift in Sources */ = {isa = PBXBuildFile; fileRef = A931FBD630C1762D00AB3CC6 /* WAStickerPack.swift */; };
 		A931FBD830C1762D00AB3CC6 /* WAStickerPack.swift in Sources */ = {isa = PBXBuildFile; fileRef = A931FBD630C1762D00AB3CC6 /* WAStickerPack.swift */; };
 		A935437B2EB2A3C800BB80A4 /* FilterCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A935437A2EB2A3C800BB80A4 /* FilterCategory.swift */; };
+		A93F2B5330CB26BC006A29B8 /* WhatsAppExportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A93F2B5230CB26BC006A29B8 /* WhatsAppExportView.swift */; };
+		A93F2B5430CB26BC006A29B8 /* WhatsAppExportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A93F2B5230CB26BC006A29B8 /* WhatsAppExportView.swift */; };
 		A949B1F32EA04E8200215164 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A949B1EF2EA04E8200215164 /* Assets.xcassets */; };
 		A949B1F42EA04E8200215164 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A949B1F02EA04E8200215164 /* ContentView.swift */; };
 		A949B1F52EA04E8200215164 /* StickerSlackApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A949B1F12EA04E8200215164 /* StickerSlackApp.swift */; };
@@ -248,6 +250,7 @@
 		A931FBD130C04F3A00AB3CC6 /* StorageSettingsCellRepresentable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageSettingsCellRepresentable.swift; sourceTree = "<group>"; };
 		A931FBD630C1762D00AB3CC6 /* WAStickerPack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WAStickerPack.swift; sourceTree = "<group>"; };
 		A935437A2EB2A3C800BB80A4 /* FilterCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterCategory.swift; sourceTree = "<group>"; };
+		A93F2B5230CB26BC006A29B8 /* WhatsAppExportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatsAppExportView.swift; sourceTree = "<group>"; };
 		A94693D62FEF0A4200E56AC5 /* TabbedContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabbedContentView.swift; sourceTree = "<group>"; };
 		A949B1DF2EA04C0B00215164 /* StickerSlack.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StickerSlack.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A949B1EF2EA04E8200215164 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -597,6 +600,7 @@
 				A9E8C7A12FF7B815009A38B5 /* EmojiPackDetailViewController.swift */,
 				A9E8C7A42FF7C34A009A38B5 /* EmojiPackDetailViewRepresentable.swift */,
 				A9034535301FC41600EFFFDF /* EmojiPackImporterViewController.swift */,
+				A93F2B5230CB26BC006A29B8 /* WhatsAppExportView.swift */,
 			);
 			path = EmojiPacks;
 			sourceTree = "<group>";
@@ -845,6 +849,7 @@
 				A9BE6AB730C805A300B59CBF /* SharedStorage.swift in Sources */,
 				A9BDEADE2F82BC93002798DF /* NoStickersView.swift in Sources */,
 				A9D53AEB2FFB0272001C1BB9 /* EmojiPackManagerController.swift in Sources */,
+				A93F2B5330CB26BC006A29B8 /* WhatsAppExportView.swift in Sources */,
 				A955B3F52EC22EE900E1732D /* SearchView.swift in Sources */,
 				A9164A1A3088DE73008D1B9D /* StickerBrowserViewController.swift in Sources */,
 				A9164A1B3088DE73008D1B9D /* MessagesRootViewController.swift in Sources */,
@@ -977,6 +982,7 @@
 				A9A7A4682F6AA17C00BB84C6 /* Int.swift in Sources */,
 				A9164993307F8B3F008D1B9D /* SceneDelegate.swift in Sources */,
 				A97322A22FA7B9C8004B657D /* JumboMoji.swift in Sources */,
+				A93F2B5430CB26BC006A29B8 /* WhatsAppExportView.swift in Sources */,
 				A9C172DC2EB8C9AC008A7885 /* Trie.swift in Sources */,
 				A98FA65B2FF3B29700D50212 /* EmojiTableView.swift in Sources */,
 				A9034534301F42DB00EFFFDF /* UIColor.swift in Sources */,
