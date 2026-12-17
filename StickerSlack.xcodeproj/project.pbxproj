@@ -116,7 +116,7 @@
 		A9B4A54330C6F94A001AD7E0 /* YYImage.m in Sources */ = {isa = PBXBuildFile; fileRef = A9B4A53B30C6F94A001AD7E0 /* YYImage.m */; };
 		A9B4A54430C6F94A001AD7E0 /* YYFrameImage.m in Sources */ = {isa = PBXBuildFile; fileRef = A9B4A53930C6F94A001AD7E0 /* YYFrameImage.m */; };
 		A9B4A54530C6F94A001AD7E0 /* YYSpriteSheetImage.m in Sources */ = {isa = PBXBuildFile; fileRef = A9B4A53F30C6F94A001AD7E0 /* YYSpriteSheetImage.m */; };
-		A9B4A54730C6F955001AD7E0 /* WebP.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A9B4A54630C6F955001AD7E0 /* WebP.framework */; };
+		A9B66BCD30CC6EA8000630E4 /* WebP.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = A9B66BCC30CC6EA8000630E4 /* WebP.xcframework */; };
 		A9B9A82E2EB2CCBE004C9245 /* StickerSlackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9B9A82C2EB2CCBE004C9245 /* StickerSlackTests.swift */; };
 		A9B9A82F2EB2CCED004C9245 /* EmojiHoarder.swift in Sources */ = {isa = PBXBuildFile; fileRef = A949B1F72EA04F2300215164 /* EmojiHoarder.swift */; };
 		A9B9A8302EB2CD0B004C9245 /* Emoji.swift in Sources */ = {isa = PBXBuildFile; fileRef = A924C3712EA9127200F20781 /* Emoji.swift */; };
@@ -299,8 +299,8 @@
 		A9B4A53D30C6F94A001AD7E0 /* YYImageCoder.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYImageCoder.m; sourceTree = "<group>"; };
 		A9B4A53E30C6F94A001AD7E0 /* YYSpriteSheetImage.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = YYSpriteSheetImage.h; sourceTree = "<group>"; };
 		A9B4A53F30C6F94A001AD7E0 /* YYSpriteSheetImage.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = YYSpriteSheetImage.m; sourceTree = "<group>"; };
-		A9B4A54630C6F955001AD7E0 /* WebP.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = WebP.framework; sourceTree = "<group>"; };
 		A9B4A54830C6FD0F001AD7E0 /* BridgingHeader.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BridgingHeader.h; sourceTree = "<group>"; };
+		A9B66BCC30CC6EA8000630E4 /* WebP.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = WebP.xcframework; sourceTree = "<group>"; };
 		A9B9A8232EB2CCB5004C9245 /* StickerSlackTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = StickerSlackTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A9B9A82C2EB2CCBE004C9245 /* StickerSlackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StickerSlackTests.swift; sourceTree = "<group>"; };
 		A9BBC5172EB8FA4500FFE82F /* ViewModifiers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModifiers.swift; sourceTree = "<group>"; };
@@ -344,7 +344,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A9B4A54730C6F955001AD7E0 /* WebP.framework in Frameworks */,
+				A9B66BCD30CC6EA8000630E4 /* WebP.xcframework in Frameworks */,
 				A924C3782EA9225800F20781 /* Haptics in Frameworks */,
 				A97D3E7E2FA5235300BF3273 /* Haptics in Frameworks */,
 			);
@@ -608,7 +608,7 @@
 		A9B4A54030C6F94A001AD7E0 /* YYImage */ = {
 			isa = PBXGroup;
 			children = (
-				A9B4A54630C6F955001AD7E0 /* WebP.framework */,
+				A9B66BCC30CC6EA8000630E4 /* WebP.xcframework */,
 				A9B4A53630C6F94A001AD7E0 /* YYAnimatedImageView.h */,
 				A9B4A53730C6F94A001AD7E0 /* YYAnimatedImageView.m */,
 				A9B4A53830C6F94A001AD7E0 /* YYFrameImage.h */,

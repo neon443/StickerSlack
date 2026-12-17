@@ -1,0 +1,9 @@
+module WebP {
+    header "webp/decode.h"
+    header "webp/encode.h"
+    header "webp/types.h"
+    header "webp/mux.h"
+    header "webp/mux_types.h"
+    header "webp/demux.h"
+    export *
+}
